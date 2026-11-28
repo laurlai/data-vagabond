@@ -2,21 +2,31 @@
 
 {{ partial "nav.html" . }}
 
-<main>
-<section>
-    <article id="blog-list">
-        <header>
-        <h1>all posts</h1>
-        </header>
+<main class="windows">
+    {{ partial "window-start.html" (dict "id" "posts" "title" "thoughts" "icon" "folder" "class" "window-explorer") }}
+        {{ $posts := where .Pages.ByPublishDate.Reverse "Section" "post" }}
+        <div class="address-bar"><span>Address</span><div class="field">C:\data vagabond\thoughts</div></div>
+        <div id="blog-list" class="file-list">
+            {{ if $posts }}
+            <table>
+                <thead>
+                    <tr><th scope="col">Name</th><th scope="col">Date</th></tr>
+                </thead>
+                <tbody>
+                {{ range $posts }}
+                    <tr>
+                        <td><a href="{{ .RelPermalink }}">{{ partial "icon.html" "document" }}{{ .Title }}</a></td>
+                        <td><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2006" }}</time></td>
+                    </tr>
+                {{ end }}
+                </tbody>
+            </table>
+            {{ else }}
+            <p class="empty">This folder is empty.</p>
+            {{ end }}
+        </div>
+        <div class="status-bar"><p>{{ len $posts }} object(s)</p></div>
+    {{ partial "window-end.html" . }}
+</main>
 
-        <ul>
-        {{ range where .Pages.ByPublishDate.Reverse "Section" "post" }}
-            <li>
-                <time datetime="{{.Date}}">{{ .Date.Format "January 2, 2006" }}</time><br>
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>  
-            </li>
-        {{ end }}
-        </ul>
-
-    </article>
-</section>
+{{ partial "foot.html" . }}

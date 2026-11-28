@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="utf-8" />
-        <title>laura lai | data vagabond</title>
-        <link rel="stylesheet" href="/css/normalize.css" type="text/css">
-        <link rel="stylesheet" href="/css/style.css" type="text/css">
-        <link rel="icon" type="image/png" href="/favicon.png" />
-        <link rel="shortcut icon" type="image/png" href="/favicon.png" />
-        <link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
-
-        <meta name="description" content="Laura Lai specializes in data science and analytics at Slate Magazine.">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head> 
-    <body>
+        <script>document.documentElement.className += " js";</script>
+        <title>{{ if .IsHome }}laura lai | data vagabond{{ else }}{{ .Title }} | data vagabond{{ end }}</title>
+        <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}Laura Lai specializes in data science and analytics at Slate Magazine.{{ end }}">
+        <link rel="stylesheet" href="{{ "css/normalize.css" | relURL }}" type="text/css">
+        <link rel="stylesheet" href="{{ "css/style.css" | relURL }}" type="text/css">
+        <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+    </head>
+    <body class="desktop">
+        <div class="desktop-area">

@@ -1,0 +1,11 @@
+{{- /* Opens a desktop window. Context: dict "id" "title" "icon" "class". Close with window-end.html. */ -}}
+<section class="window {{ .class }}" id="{{ .id }}" aria-labelledby="{{ .id }}-title" data-window>
+    <header class="title-bar" data-drag-handle>
+        <h2 class="title-bar-text" id="{{ .id }}-title">{{ with .icon }}{{ partial "icon.html" . }}{{ end }}{{ .title }}</h2>
+        <div class="title-bar-controls">
+            <button type="button" data-action="minimize" aria-label="Minimize"><span aria-hidden="true">_</span></button>
+            <button type="button" data-action="maximize" aria-label="Maximize"><span aria-hidden="true">□</span></button>
+            <button type="button" data-action="close" aria-label="Close"><span aria-hidden="true">×</span></button>
+        </div>
+    </header>
+    <div class="window-body">

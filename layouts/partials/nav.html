@@ -1,7 +1,34 @@
-<nav>
+<nav class="desktop-icons" aria-label="Main">
     <ul>
-        <li><a href="{{ .Site.BaseURL }}">home</a>
-        <li><a href="{{ "post/about/" | absURL }}">about</a>
-        <li><a href="{{ "post/" | absURL }}">thoughts</a>
+        <li>
+            <a class="desktop-icon" href="{{ "/" | relURL }}">
+                {{ partial "icon.html" "computer" }}
+                <span>home</span>
+            </a>
+        </li>
+        <li>
+            <a class="desktop-icon" href="{{ "post/about/" | relURL }}">
+                {{ partial "icon.html" "document" }}
+                <span>about.txt</span>
+            </a>
+        </li>
+        <li>
+            <a class="desktop-icon" href="{{ "post/" | relURL }}">
+                {{ partial "icon.html" "folder" }}
+                <span>thoughts</span>
+            </a>
+        </li>
+        <li>
+            <a class="desktop-icon" href="https://github.com/laurlai" target="_blank" rel="noopener">
+                {{ partial "icon.html" "globe" }}
+                <span>GitHub</span>
+            </a>
+        </li>
+        <li>
+            <a class="desktop-icon" href="https://www.linkedin.com/in/lauralai1" target="_blank" rel="noopener">
+                {{ partial "icon.html" "globe" }}
+                <span>LinkedIn</span>
+            </a>
+        </li>
     </ul>
 </nav>

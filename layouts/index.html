@@ -1,14 +1,18 @@
 {{ partial "head.html" . }}
 
-<div class="shadow-box">
-    <h1>Laura Lai ✨</h1>
-    <p>👩🏻‍💻 world traveler (kind of) & data person</a></p>
-    <h2>work stuff</h2>
-    <p>💻 Analytics Engineer at <a href="https://slate.com" target="_blank">slate.com</a>. I mostly <a href="https://github.com/laurlai" target="_blank">code</a> for <a href="https://www.linkedin.com/in/lauralai1" target="_blank">work</a> (and occasionally for fun). 
-    <h2>fun stuff</h2>
-    <p>📍 I'm on a trip around the world and have been in New Zealand since March 2020. 🇳🇿</p>
-    <p>🐈 I love cats. My cat, <a href="https://www.instagram.com/bluecatatlas/">Atlas</a>, is living his best life in NYC.</p>
-    <p>🛹 I'm learning to skateboard.</p>
-</div>
+{{ partial "nav.html" . }}
 
+<main class="windows">
+    {{ partial "window-start.html" (dict "id" "welcome" "title" "welcome.txt" "icon" "document" "class" "window-welcome") }}
+        <h1>Laura Lai ✨</h1>
+        <p>👩🏻‍💻 world traveler (kind of) &amp; data person</p>
+        <h2>work stuff</h2>
+        <p>💻 Analytics Engineer at <a href="https://slate.com" target="_blank" rel="noopener">slate.com</a>. I mostly <a href="https://github.com/laurlai" target="_blank" rel="noopener">code</a> for <a href="https://www.linkedin.com/in/lauralai1" target="_blank" rel="noopener">work</a> (and occasionally for fun).</p>
+        <h2>fun stuff</h2>
+        <p>📍 I'm on a trip around the world and have been in New Zealand since March 2020. 🇳🇿</p>
+        <p>🐈 I love cats. My cat, <a href="https://www.instagram.com/bluecatatlas/" target="_blank" rel="noopener">Atlas</a>, is living his best life in NYC.</p>
+        <p>🛹 I'm learning to skateboard.</p>
+    {{ partial "window-end.html" . }}
+</main>
 
+{{ partial "foot.html" . }}
