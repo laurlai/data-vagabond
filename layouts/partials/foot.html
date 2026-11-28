@@ -1,5 +1,26 @@
-<footer>
-    <p>code on <a href="https://github.com/laurlai" target="_blank">GitHub</a> ~ work experience on <a href="https://www.linkedin.com/in/lauralai1" target="_blank">LinkedIn</a>. ✨</p>
-</footer>
-</body>
+        </div>
+
+        <footer class="taskbar">
+            <button type="button" class="start-button" aria-expanded="false" aria-controls="start-menu">
+                {{ partial "icon.html" "logo" }}<span>Start</span>
+            </button>
+            <div class="start-menu" id="start-menu" hidden>
+                <div class="start-menu-banner"><span>data vagabond</span></div>
+                <ul>
+                    <li><a href="{{ "/" | relURL }}">{{ partial "icon.html" "computer" }}home</a></li>
+                    <li><a href="{{ "post/about/" | relURL }}">{{ partial "icon.html" "document" }}about</a></li>
+                    <li><a href="{{ "post/" | relURL }}">{{ partial "icon.html" "folder" }}thoughts</a></li>
+                    <li class="separator" role="separator"></li>
+                    <li><a href="https://github.com/laurlai" target="_blank" rel="noopener">{{ partial "icon.html" "globe" }}code on GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/lauralai1" target="_blank" rel="noopener">{{ partial "icon.html" "globe" }}work on LinkedIn</a></li>
+                </ul>
+            </div>
+            <ul class="taskbar-items" aria-label="Open windows"></ul>
+            <div class="tray">
+                <time class="clock" aria-live="off"></time>
+            </div>
+        </footer>
+
+        <script src="{{ "js/desktop.js" | relURL }}" defer></script>
+    </body>
 </html>

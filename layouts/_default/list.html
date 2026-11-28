@@ -1,0 +1,31 @@
+{{- /* Fallback for tag and category pages, so every page uses the desktop look. */ -}}
+{{ partial "head.html" . }}
+
+{{ partial "nav.html" . }}
+
+<main class="windows">
+    {{ partial "window-start.html" (dict "id" "list" "title" (.Title | lower) "icon" "folder" "class" "window-explorer") }}
+        <div id="blog-list" class="file-list">
+            {{ if .Pages }}
+            <table>
+                <thead>
+                    <tr><th scope="col">Name</th><th scope="col">Date</th></tr>
+                </thead>
+                <tbody>
+                {{ range .Pages.ByPublishDate.Reverse }}
+                    <tr>
+                        <td><a href="{{ .RelPermalink }}">{{ partial "icon.html" (cond .IsPage "document" "folder") }}{{ .Title }}</a></td>
+                        <td>{{ if .IsPage }}<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ end }}</td>
+                    </tr>
+                {{ end }}
+                </tbody>
+            </table>
+            {{ else }}
+            <p class="empty">This folder is empty.</p>
+            {{ end }}
+        </div>
+        <div class="status-bar"><p>{{ len .Pages }} object(s)</p></div>
+    {{ partial "window-end.html" . }}
+</main>
+
+{{ partial "foot.html" . }}
